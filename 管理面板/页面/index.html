@@ -1,0 +1,283 @@
+<style>
+  *{box-sizing:border-box}
+  html,body{background:transparent}
+  [hidden]{display:none!important}
+  .vscode-plugin{width:100%;padding:32px}
+  .page-header{display:flex;justify-content:flex-end;margin-bottom:12px}
+  .plugin-hero{display:flex;gap:18px;align-items:flex-start;padding:20px;margin-bottom:16px;background:var(--nb-bg);border:1px solid var(--nb-border);border-radius:14px}
+  .hero-icon{display:flex;flex-shrink:0;align-items:center;justify-content:center;width:60px;height:60px;border-radius:14px;background:linear-gradient(135deg,rgba(64,158,255,.18),rgba(103,194,58,.14));color:var(--nb-accent)}
+  .hero-main{min-width:0}
+  .hero-title{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .hero-title h2{margin:0;font-size:18px;font-weight:600;color:var(--nb-fg)}
+  .hero-desc{margin:8px 0 10px;font-size:13px;line-height:1.7;color:var(--nb-fg-regular)}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .hero-tags span{padding:2px 8px;font-size:12px;color:var(--nb-muted);background:var(--nb-fill);border-radius:999px}
+  .card{padding:18px 20px;margin-bottom:16px;background:var(--nb-bg);border:1px solid var(--nb-border);border-radius:14px}
+  .card-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;margin-bottom:12px}
+  .card h3{margin:0;font-size:15px;font-weight:600;color:var(--nb-fg)}
+  .hint{font-size:12px;color:var(--nb-muted)}
+  .state-panel{display:flex;gap:10px;align-items:center;justify-content:center;padding:48px 24px;color:var(--nb-muted);border:1px dashed var(--nb-border);border-radius:12px}
+  .target-list{display:flex;flex-direction:column;gap:8px}
+  .target{display:flex;gap:12px;align-items:center;padding:12px 14px;text-align:left;background:var(--nb-bg-overlay);border:1px solid var(--nb-border);border-radius:10px}
+  .target.muted{opacity:.75}
+  .target-main{flex:1;min-width:0}
+  .target-title{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;font-weight:500;color:var(--nb-fg)}
+  .target-dir{margin-top:3px;overflow:hidden;font-family:'Menlo','Monaco','Consolas','Courier New',monospace;font-size:11px;color:var(--nb-muted);text-overflow:ellipsis;white-space:nowrap}
+  .target-state{flex-shrink:0}
+  .tag{display:inline-flex;align-items:center;padding:2px 8px;font-size:12px;line-height:1.5;border-radius:4px;border:1px solid var(--nb-border);color:var(--nb-muted);background:transparent}
+  .tag.info{background:var(--nb-fill);border-color:transparent}
+  .tag.success{color:var(--nb-success);background:rgba(103,194,58,.12);border-color:rgba(103,194,58,.3)}
+  .btn{padding:7px 14px;border:1px solid var(--nb-border);border-radius:6px;background:var(--nb-bg);color:var(--nb-fg);font:inherit;font-size:13px;cursor:pointer}
+  .btn.primary{border-color:var(--nb-accent);background:var(--nb-accent);color:#fff}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+  .actions-hint{font-size:12px;color:var(--nb-muted)}
+  .actions-hint.warn{color:var(--nb-warning)}
+  .tips ul{padding-left:18px;margin:0;font-size:13px;line-height:1.9;color:var(--nb-fg-regular)}
+  .tips code{padding:1px 5px;font-size:12px;background:var(--nb-fill);border-radius:4px}
+  .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 16px;border-radius:6px;background:var(--nb-bg-overlay);border:1px solid var(--nb-border);box-shadow:0 4px 16px rgba(0,0,0,.15);z-index:99;display:none;max-width:90%;font-size:13px;color:var(--nb-fg)}
+  .toast.err{color:var(--nb-danger)}
+  @media (max-width:768px){
+    .vscode-plugin{padding:16px}
+    .plugin-hero{flex-direction:column}
+    .target{align-items:flex-start}
+    .target-state{align-self:center}
+  }
+</style>
+
+<div class="vscode-plugin">
+  <div class="page-header">
+    <button id="refresh" class="btn" type="button">刷新</button>
+  </div>
+
+  <div class="plugin-hero">
+    <div class="hero-icon">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="6" y="6" width="12" height="12" rx="2"/>
+        <rect x="9.5" y="9.5" width="5" height="5" rx="1"/>
+        <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>
+      </svg>
+    </div>
+    <div class="hero-main">
+      <div class="hero-title">
+        <h2>Rust Nebula</h2>
+        <span id="version" class="tag" hidden></span>
+        <span class="tag info">nebula.n-language</span>
+      </div>
+      <p class="hero-desc">Nebula 语言支持：语法高亮、预编译诊断、断点调试、格式化、补全、悬停、跳转、重命名与规则检查。</p>
+      <div id="features" class="hero-tags"></div>
+    </div>
+  </div>
+
+  <section class="card">
+    <div class="card-head">
+      <h3>检测到的编辑器</h3>
+      <span class="hint">只检测各编辑器的用户扩展目录；下载 vsix 后在编辑器里用「从 VSIX 安装」导入。</span>
+    </div>
+
+    <div id="state" class="state-panel" hidden>正在检测已安装的编辑器…</div>
+    <div id="targets" class="target-list"></div>
+
+    <div class="actions">
+      <button id="download" class="btn primary" type="button" disabled>下载插件</button>
+      <span id="hint" class="actions-hint"></span>
+    </div>
+  </section>
+
+  <section class="card tips">
+    <h3>说明</h3>
+    <ul>
+      <li>页面只做检测：读取各编辑器的用户扩展目录（<code>~/.vscode/extensions</code>、<code>~/.trae-cn/extensions</code> 等）里是否已有 <code>n-language-*</code>。</li>
+      <li>点「下载插件」保存 <code>.vsix</code>，在编辑器里执行「扩展 → … → 从 VSIX 安装」即可，不需要管理员权限。</li>
+      <li>安装包随 VSCode插件 库一起发布与升级；升级本库后回来重新下载即可更新插件。</li>
+    </ul>
+  </section>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+(async function () {
+  const nebula = await window.__nebulaReady
+  const api = nebula.apiPost
+  const $ = (id) => document.getElementById(id)
+  const FEATURES = ['语法高亮', '.wn 网页词库', '预编译诊断', '断点调试', '格式化', '补全 / 跳转', '规则检查']
+
+  let info = {}
+  let targets = []
+  let loading = false
+  let downloading = false
+  let toastTimer = 0
+
+  const featureBox = $('features')
+  for (const f of FEATURES) {
+    const el = document.createElement('span')
+    el.textContent = f
+    featureBox.appendChild(el)
+  }
+
+  function isOk(v) {
+    return v === true || v === 'true'
+  }
+
+  function shortFile(p) {
+    const s = String(p || '')
+    return s.split(/[\\/]/).pop() || s
+  }
+
+  function fmtSize(n) {
+    const v = Number(n) || 0
+    if (!v) return '0 B'
+    const units = ['B', 'KB', 'MB', 'GB']
+    let x = v
+    let i = 0
+    while (x >= 1024 && i < units.length - 1) {
+      x /= 1024
+      i++
+    }
+    return (i === 0 ? x : x.toFixed(1)) + ' ' + units[i]
+  }
+
+  function toast(msg, isErr) {
+    const el = $('toast')
+    el.textContent = msg
+    el.className = 'toast' + (isErr ? ' err' : '')
+    el.style.display = 'block'
+    clearTimeout(toastTimer)
+    toastTimer = setTimeout(() => { el.style.display = 'none' }, 2500)
+  }
+
+  function renderVersion() {
+    const el = $('version')
+    if (info.version) {
+      el.textContent = 'v' + info.version
+      el.hidden = false
+    } else {
+      el.hidden = true
+    }
+  }
+
+  function renderTargets() {
+    const box = $('targets')
+    box.innerHTML = ''
+    for (const t of targets) {
+      const row = document.createElement('div')
+      row.className = 'target' + (isOk(t.exists) ? '' : ' muted')
+
+      const main = document.createElement('div')
+      main.className = 'target-main'
+      const title = document.createElement('div')
+      title.className = 'target-title'
+      title.textContent = t.title || t.id || ''
+      const dir = document.createElement('div')
+      dir.className = 'target-dir'
+      dir.title = t.dir || ''
+      dir.textContent = t.dir || '未找到用户目录，无法定位扩展目录'
+      main.appendChild(title)
+      main.appendChild(dir)
+
+      const state = document.createElement('div')
+      state.className = 'target-state'
+      const tag = document.createElement('span')
+      if (isOk(t.installed)) {
+        tag.className = 'tag success'
+        tag.textContent = '已装' + (t.version ? ' v' + t.version : '')
+      } else if (isOk(t.exists)) {
+        tag.className = 'tag'
+        tag.textContent = '未安装'
+      } else {
+        tag.className = 'tag'
+        tag.textContent = '未检测到'
+      }
+      state.appendChild(tag)
+
+      row.appendChild(main)
+      row.appendChild(state)
+      box.appendChild(row)
+    }
+    $('state').hidden = !(loading && targets.length === 0)
+  }
+
+  function renderActions() {
+    const hasFile = !!info.file
+    $('download').disabled = !hasFile || downloading || loading
+    $('refresh').disabled = loading
+    const hint = $('hint')
+    if (hasFile) {
+      hint.className = 'actions-hint'
+      hint.textContent = '安装包 ' + shortFile(info.file) + ' · ' + fmtSize(info.size)
+    } else if (!loading) {
+      hint.className = 'actions-hint warn'
+      hint.textContent = '未找到安装包：VSCode插件 库内缺少 vscode/*.vsix'
+    } else {
+      hint.className = 'actions-hint'
+      hint.textContent = ''
+    }
+  }
+
+  async function load() {
+    loading = true
+    renderActions()
+    $('state').hidden = targets.length > 0
+    try {
+      const d = (await api({ type: 'vscode_plugin_info' })) || {}
+      info = d
+      targets = Array.isArray(d.targets) ? d.targets : []
+      renderVersion()
+      renderTargets()
+    } catch (e) {
+      console.error('读取 VS Code 插件信息失败:', e)
+      toast('读取插件信息失败：' + (e && e.message ? e.message : e), true)
+      targets = []
+      renderTargets()
+    } finally {
+      loading = false
+      $('state').hidden = true
+      renderActions()
+    }
+  }
+
+  function b64ToBlob(b64) {
+    const bin = atob(String(b64 || ''))
+    const bytes = new Uint8Array(bin.length)
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i)
+    return new Blob([bytes], { type: 'application/octet-stream' })
+  }
+
+  async function download() {
+    if (!info.file) {
+      toast('没有可下载的安装包', true)
+      return
+    }
+    downloading = true
+    const btn = $('download')
+    btn.textContent = '下载中…'
+    renderActions()
+    try {
+      const d = await api({ type: 'vscode_plugin_download' }, { timeout: 60000 })
+      if (!d || !d.data) throw new Error((d && d.error) || '下载内容为空')
+      const name = d.name || shortFile(info.file) || 'nebula-extension.vsix'
+      const url = URL.createObjectURL(b64ToBlob(d.data))
+      const a = document.createElement('a')
+      a.href = url
+      a.download = name
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      URL.revokeObjectURL(url)
+      toast('已开始下载 ' + name)
+    } catch (e) {
+      console.error('下载 VS Code 插件失败:', e)
+      toast('下载失败：' + (e && e.message ? e.message : e), true)
+    } finally {
+      downloading = false
+      btn.textContent = '下载插件'
+      renderActions()
+    }
+  }
+
+  $('refresh').onclick = load
+  $('download').onclick = download
+  await load()
+})()
+</script>

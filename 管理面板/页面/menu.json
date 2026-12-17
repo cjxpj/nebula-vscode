@@ -1,0 +1,7 @@
+{
+  "title": "VSCode插件",
+  "icon": "Cpu",
+  "group": "设置",
+  "order": 13,
+  "page": "index.html"
+}
