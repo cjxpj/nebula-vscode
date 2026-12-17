@@ -34,7 +34,7 @@ error=?
 如果:%面事%!=
     $面事.监听 vscode_plugin_info %函数@信息%$
     $面事.监听 vscode_plugin_download %函数@下载%$
-如果尾
+
 // 目标清单：面板页展示顺序以它为准。
 [函数]目标清单
 ["vscode","vscode-insiders","cursor","windsurf","vscodium","trae-cn","trae"]
