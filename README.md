@@ -2,7 +2,7 @@
 
 检测本机 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的扩展目录与已装版本，并在管理面板「设置 → VSCode插件」页下载本库 `vscode/*.vsix` 安装包。
 
-- 版本：1.0.4
+- 版本：1.0.5
 - 地址：`github.com/cjxpj/nebula-vscode`
 
 ## 引入
@@ -19,7 +19,7 @@ $引入 VSCode插件$
 
 ## 安装包
 
-安装包放在本库 `vscode/` 目录，有多个时取修改时间最新的一个。换新版本直接替换该目录里的 vsix 并提升本库版本（同时更新本文件的版本行）。
+安装包放在本库 `vscode/` 目录，有多个时取修改时间最新的一个。打包执行仓库根的 `node vscode-nebula/tools/package.js`（或 `./build/vscode.ps1`），会自动替换该目录里的 vsix、清理旧版本并提升本库版本（同时更新本文件的版本行）。
 
 ## 目录
 
