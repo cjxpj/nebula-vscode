@@ -2,7 +2,7 @@
 
 检测本机 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的扩展目录与已装版本，并在管理面板「设置 → VSCode插件」页下载本库 `vscode/*.vsix` 安装包。
 
-- 版本：1.0.1
+- 版本：1.0.3
 - 地址：`github.com/cjxpj/nebula-vscode`
 
 ## 引入
@@ -11,7 +11,7 @@
 $引入 VSCode插件$
 ```
 
-带 `管理面板/页面/` 目录，安装并勾选自启动后由库管理后台引入，`[广播函数]服务器启动` 把 `vscode_plugin_info` / `vscode_plugin_download` 登记到面板事件总线；面板 WS 对未知接口类型统一转发事件总线。
+带 `管理面板/页面/` 目录，`nebula.ini` 声明 `自启动 = true`，新库首次进入库管理列表时默认开启自启动，由库管理后台引入后 `[广播函数]服务器启动` 把 `vscode_plugin_info` / `vscode_plugin_download` 登记到面板事件总线；面板 WS 对未知接口类型统一转发事件总线。
 
 ## 面板页面
 
@@ -19,7 +19,7 @@ $引入 VSCode插件$
 
 ## 安装包
 
-安装包放在本库 `vscode/` 目录，有多个时取修改时间最新的一个。换新版本直接替换该目录里的 vsix 并提升本库版本（同时更新本文件与 `管理面板/文档/总览.md` 的版本行）。
+安装包放在本库 `vscode/` 目录，有多个时取修改时间最新的一个。换新版本直接替换该目录里的 vsix 并提升本库版本（同时更新本文件的版本行）。
 
 ## 目录
 
