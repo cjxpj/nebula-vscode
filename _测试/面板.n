@@ -1,0 +1,9 @@
+
+[测试]面板信息返回JSON
+目录:$创建临时目录 vscode信息$
+$设置工作目录 %目录%$
+r:$执行词库函数 %程序目录%/cloud-pkg/VSCode插件/注册管理面板.n 信息$
+判:$JSON判断 %r%$
+$断言 相等 %判% true
+名:$JSON解析 %r% name$
+$断言 相等 %名% Rust Nebula
