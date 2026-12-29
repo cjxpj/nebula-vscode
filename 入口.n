@@ -1,32 +1,32 @@
 
 [JSON]插件包
-name=?
-version=?
-size=?
-path=?
+name?
+version?
+size?
+path?
 
 [JSON]插件目标
-id=?
-title=?
-dir=?
-exists=?
-installed=?
-version=?
-command=?
+id?
+title?
+dir?
+exists?
+installed?
+version?
+command?
 
 [JSON]插件信息
-name=?
-version=?
-file=?
-size=?
-targets=?
+name?
+version?
+file?
+size?
+targets?
 
 [JSON]插件下载
-name=?
-data=?
+name?
+data?
 
 [JSON]错误
-error=?
+error?
 
 // 服务器启动：把插件检测与下载事件登记到面板事件总线。
 [广播函数]服务器启动
