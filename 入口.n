@@ -40,7 +40,7 @@ error=?
 ["vscode","vscode-insiders","cursor","windsurf","vscodium","trae-cn","trae"]
 
 // 目标标题：界面展示名。
-[函数]目标标题 编号
+[函数]目标标题 编号=文本
 题:Visual Studio Code
 如果:%编号%==vscode-insiders
     题:VS Code Insiders
@@ -58,7 +58,7 @@ error=?
 %题%
 
 // 目标命令：对应编辑器 CLI 的可执行名（Windows 下由 cmd /c 调用 .cmd 包装器）。
-[函数]目标命令 编号
+[函数]目标命令 编号=文本
 命:code
 如果:%编号%==vscode-insiders
     命:code-insiders
@@ -84,7 +84,7 @@ error=?
 %主%
 
 // 目标目录：编辑器用户级扩展目录（Windows / macOS / Linux 布局一致）。
-[函数]目标目录 编号
+[函数]目标目录 编号=文本
 主:$用户主目录$
 如果:%主%==
     返回
@@ -106,7 +106,7 @@ error=?
 %主%/%名%/extensions
 
 // 包版本：从文件名或扩展目录名里 n-language- 之后取版本并去掉 .vsix。
-[函数]包版本 文件名
+[函数]包版本 文件名=文本
 i:$查找字 %文件名% n-language-$
 如果:%i%==-1
     返回
@@ -159,7 +159,7 @@ j:$查找字 %余% .vsix$
 }
 
 // 已装版本：在扩展目录里找 n-language-* 目录（按 mtime 取最新），返回目录名里的版本。
-[函数]已装版本 目录
+[函数]已装版本 目录=文本
 有:$存在文件夹 %目录%$
 如果:%有%!=true
     返回
