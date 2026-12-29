@@ -31,7 +31,7 @@
         version::%已版%
         command::%命%
     }
-结束
+结尾
 @插件信息{
     name::Rust Nebula
     version::%版%
