@@ -2,7 +2,7 @@
 
 检测本机 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的扩展目录与已装版本，并在管理面板「设置 → VSCode插件」页下载本库 `vscode/*.vsix` 安装包。
 
-- 版本：1.0.23
+- 版本：1.0.24
 - 地址：`github.com/cjxpj/nebula-vscode`
 
 ## 引入
@@ -19,7 +19,9 @@ $引入 VSCode插件$
 
 ## 安装包
 
-安装包放在本库 `vscode/` 目录，有多个时取修改时间最新的一个。打包执行仓库根的 `node vscode-nebula/tools/package.js`（或 `./build/vscode.ps1`），会自动替换该目录里的 vsix、清理旧版本并提升本库版本（同时更新本文件的版本行）。
+扩展源码放在本库 `vscode-nebula/` 目录，安装包放在本库 `vscode/` 目录，有多个时取修改时间最新的一个。打包在本库仓库根执行 `node vscode-nebula/tools/package.js`（主仓的 `build/vscode.ps1` 也会调用它），会自动替换该目录里的 vsix、清理旧版本并提升本库版本（同时更新本文件的版本行）。
+
+扩展启动与手动执行「Nebula: 检查插件更新」时会读取 `github.com/cjxpj/nebula-vscode` 仓库 `vscode/` 目录下的最新 vsix，发现新版本时提示下载并安装。
 
 ## 目录
 
@@ -30,3 +32,5 @@ $引入 VSCode插件$
 | `管理面板/页面/` | 面板「VSCode插件」页与菜单配置 |
 | `管理面板/文档/` | 库说明文档（面板库管理「查看文档」按库现读） |
 | `vscode/*.vsix` | VS Code 扩展安装包 |
+| `vscode-nebula/` | VS Code 扩展源码（扩展清单、语法、测试与打包脚本） |
+| `vscode-nebula/tools/package.js` | 扩展打包脚本：生成 `vscode/*.vsix` 并提升本库版本 |
