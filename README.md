@@ -1,11 +1,22 @@
 # VSCode插件
 
-检测本机 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的扩展目录与已装版本，并在管理面板「设置 → VSCode插件」页下载本库 `vscode/*.vsix` 安装包。
+星云语言 VS Code 扩展的分发与安装助手：检测本机 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的扩展目录与已装版本，并在管理面板「设置 → VSCode插件」页下载本库 `vscode/*.vsix` 安装包。
 
-- 版本：1.0.24
+- 版本：1.0.26
 - 地址：`github.com/cjxpj/nebula-vscode`
+- 适配：星云引擎适配版本 8
+- 许可：MIT
 
-## 引入
+## 功能特性
+
+- **多编辑器检测**：覆盖 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的用户扩展目录
+- **一键下载**：面板页下载最新 `.vsix`，在编辑器里「从 VSIX 安装」，不直接写扩展目录
+- **自动更新**：扩展启动或手动「Nebula: 检查插件更新」时读取仓库最新 vsix，发现新版本提示安装
+- **打包链路**：`node vscode-nebula/tools/package.js` 自动生成 vsix、清理旧版并提升本库版本
+
+## 安装
+
+面板「库管理」搜索安装本库，然后在词库中引入：
 
 ```n
 $引入 VSCode插件$
@@ -34,3 +45,7 @@ $引入 VSCode插件$
 | `vscode/*.vsix` | VS Code 扩展安装包 |
 | `vscode-nebula/` | VS Code 扩展源码（扩展清单、语法、测试与打包脚本） |
 | `vscode-nebula/tools/package.js` | 扩展打包脚本：生成 `vscode/*.vsix` 并提升本库版本 |
+
+## 许可
+
+MIT，详见 [LICENSE](LICENSE)。

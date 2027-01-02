@@ -345,7 +345,7 @@
     },
     "operator": {
       "name": "keyword.operator.nebula",
-      "match": "(==|!=|>=|<=|~=|=>|:=|\\|\\||&&|<<|>>|[&|!<>+\\-*/^?])"
+      "match": "(==|!=|>=|<=|~=|=>|:=|\\|\\||&&|<<|>>|!in|\\bin\\b|[&|!<>+\\-*/^?])"
     },
     "escape": {
       "name": "constant.character.escape.nebula",
