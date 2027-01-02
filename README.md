@@ -2,9 +2,9 @@
 
 星云语言 VS Code 扩展的分发与安装助手：检测本机 VS Code / Insiders / Cursor / Windsurf / VSCodium / Trae / Trae CN 的扩展目录与已装版本，并在管理面板「设置 → VSCode插件」页下载本库 `vscode/*.vsix` 安装包。
 
-- 版本：2.0.0
+- 版本：2.0.1
 - 地址：`github.com/cjxpj/nebula-vscode`
-- 适配：星云引擎适配版本 8
+- 适配：星云引擎适配版本 9
 - 许可：MIT
 
 ## 功能特性
